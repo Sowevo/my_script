@@ -26,6 +26,19 @@ MCAST_RE = re.compile(r'^(?:rtp|udp)://(239\.[0-9]+\.[0-9]+\.[0-9]+:[0-9]+)$')
 # 本身就以「4K / 超清」命名的独立频道，清洗画质后缀时必须保留原名
 KEEP_STANDALONE = {"CCTV-4K", "CCTV 4K", "爱上4K", "求索记录4K", "求索纪录4K", "北京IPTV", "4K超清"}
 
+# 修正部分频道在 APTV 默认 EPG（epg.aptv.app）中无法命中的 tvg-name
+TVG_NAME_FIXUPS = {
+    "BRTV文艺": "北京文艺",
+    "BRTV纪实科教": "北京纪实科教",
+    "BRTV影视": "北京影视",
+    "BRTV财经": "北京财经",
+    "BRTV体育休闲": "北京体育休闲",
+    "BRTV生活": "北京生活",
+    "BRTV新闻": "北京新闻",
+    "中国教育1台": "中国教育1台",
+    "求索纪录4K": "求索记录",
+}
+
 
 def parse_m3u(path):
     header = "#EXTM3U"
@@ -149,6 +162,8 @@ for name in channel_order:
             best_group = clean_group(a["group-title"])
     if not best_group:
         best_group = "其他"
+    if name in TVG_NAME_FIXUPS:
+        best_tvg_name = TVG_NAME_FIXUPS[name]
 
     # 画质从高到低排序，仅保留最高清晰度那 1 路
     streams_sorted = sorted(streams, key=lambda x: -x["rank"])
