@@ -1,7 +1,7 @@
 #!/bin/sh
 # 从 wuwentao/bj-unicom-iptv 生成家庭局域网的 msd_lite 播放列表：
 # 1) 保留全部频道（含购物台等）与完整台标、分组、tvg-name
-# 2) 规范化同台多画质显示名并按清晰度从高到低排序，方便 APTV 自动合并
+# 2) 同名多画质仅保留最高清晰度（4K HDR > 4K SDR > 1080p > 1080i > 高清 > 标清），列表更清爽且与路由器预热 1:1 对齐
 set -eu
 cd "$(dirname "$0")"
 
@@ -150,21 +150,21 @@ for name in channel_order:
     if not best_group:
         best_group = "其他"
 
-    # 画质从高到低排序，APTV 合并后默认优先播最高画质
+    # 画质从高到低排序，仅保留最高清晰度那 1 路
     streams_sorted = sorted(streams, key=lambda x: -x["rank"])
     if len(streams_sorted) > 1:
         multi_channels.append((name, [s["raw_name"] for s in streams_sorted]))
 
-    for st in streams_sorted:
-        parts = ["#EXTINF:-1"]
-        if best_tvg_name:
-            parts.append(f'tvg-name="{best_tvg_name}"')
-        if best_logo:
-            parts.append(f'tvg-logo="{best_logo}"')
-        parts.append(f'group-title="{best_group}"')
-        out_lines.append(" ".join(parts) + f",{name}")
-        out_lines.append(f"{proxy}{st['addr']}")
-        total_streams += 1
+    st = streams_sorted[0]
+    parts = ["#EXTINF:-1"]
+    if best_tvg_name:
+        parts.append(f'tvg-name="{best_tvg_name}"')
+    if best_logo:
+        parts.append(f'tvg-logo="{best_logo}"')
+    parts.append(f'group-title="{best_group}"')
+    out_lines.append(" ".join(parts) + f",{name}")
+    out_lines.append(f"{proxy}{st['addr']}")
+    total_streams += 1
 
 if total_streams == 0:
     raise SystemExit("parsed 0 multicast streams")
