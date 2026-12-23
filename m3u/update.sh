@@ -56,6 +56,7 @@ TVG_NAME_FIXUPS = {
     "IPTV精选": "精选",
     "IPTV解密": "解密",
     "IPTV军事": "军事",
+    "IPTV戏曲": "戏曲",
     "IPTV早教": "早教",
     "IPTV动画": "动画",
     "IPTV好学生": "好学生",

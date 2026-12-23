@@ -231,7 +231,7 @@ http://10.0.0.1:23234/rtp/239.3.1.75:4120
 http://10.0.0.1:23234/rtp/239.3.1.76:4120
 #EXTINF:-1 tvg-name="国学" tvg-logo="http://epg.51zmt.top:8000/tb1/qt/SHUOWENJIEZI.jpg" group-title="北京IPTV",IPTV国学
 http://10.0.0.1:23234/rtp/239.3.1.77:4120
-#EXTINF:-1 group-title="北京IPTV",IPTV戏曲
+#EXTINF:-1 tvg-name="戏曲" group-title="北京IPTV",IPTV戏曲
 http://10.0.0.1:23234/rtp/239.3.1.78:4120
 #EXTINF:-1 tvg-name="早教" group-title="北京IPTV",IPTV早教
 http://10.0.0.1:23234/rtp/239.3.1.79:4120
